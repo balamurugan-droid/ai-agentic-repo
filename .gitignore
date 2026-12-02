@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.egg-info/
+.env
+*.csv.local
+balamurugan-hackathon.csv
+*credentials*
+sessions/
+outbox/

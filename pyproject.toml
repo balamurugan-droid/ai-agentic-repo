@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "desk"
+version = "0.1.0"
+description = "Desk: Meridian Supply Co. customer-operations assistant (agentic AI challenge series)"
+requires-python = ">=3.10"
+dependencies = [
+  "boto3>=1.35",
+  "openai>=1.60",
+  "python-dotenv>=1.0",
+]
+
+[project.scripts]
+desk = "desk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
