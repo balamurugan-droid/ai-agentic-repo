@@ -7,7 +7,9 @@ from typing import Iterator
 import openai
 from openai import OpenAI
 
-from .base import FatalError, Message, Reply, RetryableError, StreamEnd, StreamItem
+import json
+
+from .base import FatalError, Message, Reply, RetryableError, StreamEnd, StreamItem, StructuredReply
 
 _RETRYABLE = (openai.RateLimitError, openai.APITimeoutError, openai.APIConnectionError, openai.InternalServerError)
 
@@ -91,3 +93,33 @@ class AzureProvider:
         except openai.APIError as e:
             raise _map_error(e) from e
         yield StreamEnd(in_tok, out_tok, stop_reason)
+
+    def structured(
+        self, *, system, messages, model, schema_name, schema_description, json_schema, max_tokens, timeout,
+        temperature=None,
+    ) -> StructuredReply:
+        # Responses API JSON-schema mode. strict=False to stay tolerant of schema keywords the endpoint may not
+        # support in strict mode (untested until the Azure key is rotated); our Pydantic validator is the real gate.
+        input_ = [{"role": m["role"], "content": m["content"]} for m in messages]
+        kwargs = self._kwargs(system, input_, model, temperature, max_tokens)
+        kwargs["text"] = {"format": {"type": "json_schema", "name": schema_name, "description": schema_description,
+                                     "schema": json_schema, "strict": False}}
+        try:
+            resp = self._get_client(timeout).responses.create(**kwargs)
+        except openai.APIError as e:
+            raise _map_error(e) from e
+        raw_text = resp.output_text or ""
+        try:
+            parsed = json.loads(raw_text)
+        except json.JSONDecodeError:
+            parsed = None
+        u = resp.usage
+        details = getattr(resp, "incomplete_details", None)
+        stop = getattr(details, "reason", None) or "end_turn"
+        return StructuredReply(
+            parsed if isinstance(parsed, dict) else None,
+            "" if isinstance(parsed, dict) else raw_text,
+            getattr(u, "input_tokens", 0),
+            getattr(u, "output_tokens", 0),
+            "max_tokens" if stop == "max_output_tokens" else stop,
+        )

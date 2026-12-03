@@ -36,3 +36,13 @@ desk chat --no-pin                # don't pin the first turn when the window sli
 ```
 In chat: `/reset`, `/save <name>`, `/load <name>`, `/help`, `/exit`. Sessions are JSON in `sessions/` (gitignored).
 Each turn prints tokens in/out, time to first token, cost, a running session total and what the window sent.
+
+## Challenge 3
+```bash
+desk extract                       # all emails/ -> results.jsonl (valid) + needs_review.jsonl (failed after 2 repairs)
+desk extract --only email_03       # one email
+desk extract-eval --verbose        # field-level accuracy vs labels/extraction_gold.jsonl (15 hand labels)
+desk extract-skus                  # check filled SKUs against catalog.csv
+DESK_SIMULATE_BAD_EXTRACTION=1 desk extract --only email_01   # demo the repair loop
+```
+Schema: `src/desk/extract/schema.py`. Bedrock structured outputs enforce the shape; Pydantic enforces the rules.

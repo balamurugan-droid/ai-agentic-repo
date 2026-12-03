@@ -1,4 +1,8 @@
-"""`desk` command line. Challenge 1: `desk ask "question"`. Challenge 2: `desk chat`."""
+"""`desk` command line.
+
+Challenge 1: `desk ask "question"`. Challenge 2: `desk chat`.
+Challenge 3: `desk extract`, `desk extract-eval`, `desk extract-skus`.
+"""
 from __future__ import annotations
 
 import argparse
@@ -89,6 +93,42 @@ def cmd_chat(args: argparse.Namespace) -> int:
     return app.run()
 
 
+def cmd_extract(args: argparse.Namespace) -> int:
+    from .extract.extractor import extract_batch
+
+    provider_name, model = resolve_provider_model(args)
+    try:
+        provider = get_provider(provider_name)
+    except FatalError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    return extract_batch(
+        provider,
+        model=model,
+        inbox=Path(args.emails),
+        results_path=Path(args.out),
+        review_path=Path(args.review),
+        max_tokens=args.max_tokens,
+        timeout=args.timeout,
+        price_of=estimate_cost,
+        only=args.only,
+        temperature=args.temperature,
+        guess_skus=args.guess_skus,
+    )
+
+
+def cmd_extract_eval(args: argparse.Namespace) -> int:
+    from .extract.evaluate import evaluate_extraction
+
+    return evaluate_extraction(Path(args.labels), Path(args.results), Path(args.review), args.verbose)
+
+
+def cmd_extract_skus(args: argparse.Namespace) -> int:
+    from .extract.evaluate import audit_skus
+
+    return audit_skus(Path(args.results), Path(args.catalog))
+
+
 def _add_model_flags(p: argparse.ArgumentParser, max_tokens: int) -> None:
     p.add_argument("--provider", choices=["bedrock", "azure"], help="Default: $DESK_PROVIDER or bedrock")
     p.add_argument("--model", help="Default: $DESK_MODEL (for $DESK_PROVIDER) or the provider default")
@@ -117,6 +157,29 @@ def main(argv: list[str] | None = None) -> int:
     )
     chat.add_argument("--no-pin", action="store_true", help="Don't pin the first turn when the window slides")
     chat.set_defaults(func=cmd_chat)
+
+    extract = sub.add_parser("extract", help="Extract validated OrderRequests from customer emails (Challenge 3)")
+    _add_model_flags(extract, max_tokens=2048)
+    extract.add_argument("--emails", default="emails", help="Folder of .txt emails (default: emails)")
+    extract.add_argument("--out", default="results.jsonl", help="Valid results (default: results.jsonl)")
+    extract.add_argument("--review", default="needs_review.jsonl", help="Failed emails (default: needs_review.jsonl)")
+    extract.add_argument("--only", nargs="+", help="Only these emails, e.g. --only email_03 email_17")
+    extract.add_argument("--guess-skus", action="store_true",
+                         help="Break it: push the model to fill a SKU on every item (it has no catalog)")
+    # 150s timeout: Bedrock compiles a new schema into a grammar on first use (up to ~90s), then caches it 24h.
+    extract.set_defaults(func=cmd_extract, timeout=150.0)
+
+    ev = sub.add_parser("extract-eval", help="Field-level accuracy of results.jsonl against hand labels")
+    ev.add_argument("--labels", default="labels/extraction_gold.jsonl")
+    ev.add_argument("--results", default="results.jsonl")
+    ev.add_argument("--review", default="needs_review.jsonl")
+    ev.add_argument("--verbose", action="store_true", help="List every miss")
+    ev.set_defaults(func=cmd_extract_eval)
+
+    skus = sub.add_parser("extract-skus", help="Check model-filled SKUs in results.jsonl against catalog.csv")
+    skus.add_argument("--results", default="results.jsonl")
+    skus.add_argument("--catalog", default="catalog.csv")
+    skus.set_defaults(func=cmd_extract_skus)
 
     args = parser.parse_args(argv)
     return args.func(args)

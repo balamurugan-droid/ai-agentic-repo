@@ -1,6 +1,7 @@
 """Amazon Bedrock backend using the Converse / ConverseStream APIs (uniform across models)."""
 from __future__ import annotations
 
+import json
 import os
 from typing import Iterator
 
@@ -14,7 +15,7 @@ from botocore.exceptions import (
     ReadTimeoutError,
 )
 
-from .base import FatalError, Message, Reply, RetryableError, StreamEnd, StreamItem
+from .base import FatalError, Message, Reply, RetryableError, StreamEnd, StreamItem, StructuredReply
 
 # Mid-stream errors arrive with lower-camel codes (e.g. "throttlingException"), so compare normalised.
 _RETRYABLE_CODES = {
@@ -113,3 +114,42 @@ class BedrockProvider:
         except _BOTO_ERRORS as e:
             raise _map_error(e) from e
         yield StreamEnd(in_tok, out_tok, stop_reason)
+
+    def structured(
+        self, *, system, messages, model, schema_name, schema_description, json_schema, max_tokens, timeout,
+        temperature=None,
+    ) -> StructuredReply:
+        # Bedrock native structured outputs: constrained decoding against our JSON schema.
+        # (Forcing a tool via toolChoice is rejected by Sonnet 5.5: "tool_choice type 'tool' and 'any'
+        # are not supported for this model".) The schema travels as a JSON *string*.
+        output_contract = {
+            "textFormat": {
+                "type": "json_schema",
+                "structure": {"jsonSchema": {"schema": json.dumps(json_schema), "name": schema_name,
+                                             "description": schema_description}},
+            }
+        }
+        try:
+            resp = self._get_client(timeout).converse(
+                modelId=model,
+                system=[{"text": system}],
+                messages=_to_converse(messages),
+                inferenceConfig=self._inference(temperature, max_tokens),
+                outputConfig=output_contract,
+            )
+        except _BOTO_ERRORS as e:
+            raise _map_error(e) from e
+        blocks = resp["output"]["message"]["content"]
+        emitted = "".join(b["text"] for b in blocks if "text" in b)
+        try:
+            parsed = json.loads(emitted)
+        except json.JSONDecodeError:  # e.g. cut off at max_tokens
+            parsed = None
+        usage = resp.get("usage", {})
+        return StructuredReply(
+            parsed if isinstance(parsed, dict) else None,
+            "" if isinstance(parsed, dict) else emitted,
+            usage.get("inputTokens", 0),
+            usage.get("outputTokens", 0),
+            resp.get("stopReason"),
+        )

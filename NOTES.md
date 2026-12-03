@@ -120,3 +120,80 @@ Break it experiments:
   - Side observation for Challenge 4: from turn 29 on, almost every answer ended with "I don't have Meridian's
     backorder policy / discount tiers / credit terms / returns policy / restocking fee policy". The honesty rule
     holds, but it can't answer any Meridian-specific question until it can read `policies/`.
+
+## Challenge 3: Structured outputs
+
+Build: `OrderRequest` Pydantic schema (`src/desk/extract/schema.py`). `desk extract` batches `emails/` into
+`results.jsonl` / `needs_review.jsonl`. `desk extract-eval` gives field-level accuracy vs `labels/extraction_gold.jsonl`
+(15 hand labels). `desk extract-skus` checks filled SKUs against `catalog.csv`.
+
+How it works:
+
+- Multi-intent rule (enforced by a validator, not just the prompt): `intent` = highest priority of
+  complaint > return > order > status > other. All others go in `secondary_intents`. Every line item has its own
+  `purpose` (order / return / complaint), which must appear among the intents.
+- Provider mode: Bedrock native structured outputs (`outputConfig.textFormat` json_schema, constrained decoding).
+  Forced tool choice was the first attempt; Sonnet 5.5 rejects it ("tool_choice type 'tool' and 'any' are not
+  supported for this model"), like it rejects `temperature`.
+- Two schemas. Bedrock's decoder only accepts a subset: no min/max/minLength, every property required (max 12
+  optional), `additionalProperties: false`, at most 16 nullable fields. So the "wire schema" sent to Bedrock guarantees
+  the shape, and Pydantic still enforces the rules the wire can't express: confidence 0-1, quantity > 0, intent
+  priority, purpose/intent consistency, and sku_source set exactly when sku is set.
+- Repair: on a validation failure the exact Pydantic errors go back to the model (max 2 repairs), then `needs_review`.
+  `DESK_SIMULATE_BAD_EXTRACTION=1` corrupts attempt 1 to demo it: intent "purchase" and confidence 7 were rejected,
+  and attempt 2 passed.
+
+Done-when verification (2026-12-03):
+
+- [x] 100% of outputs parse and validate or land in needs_review: 30/30 valid, 0 repairs needed, 0 in needs_review.
+  ~$0.38 total (~$0.013/email), 85s.
+- [x] Accuracy report with one command (`desk extract-eval`), on 15 labelled emails:
+
+  | field | accuracy |
+  |---|---|
+  | intent | 15/15 100% |
+  | secondary_intents | 12/15 80% |
+  | customer_name | 14/15 93% |
+  | order_ids | 15/15 100% |
+  | requested_date | 15/15 100% |
+  | urgency | 15/15 100% |
+  | items recall / precision / purpose | 26/26 100% each |
+  | item quantity | 24/24 100% |
+  | item sku | 4/23 17% |
+  | macro average | 90% |
+
+  The misses are mostly label judgement calls rather than clear errors. email_03: it added `status`
+  ("What is going on??" with order IDs). email_05/29: it added `other` for the restocking-fee and discount questions.
+  email_12: "Lakshmi Agro" is what the email says; the label uses the registered name. I didn't edit the labels to fit
+  the model. SKU 17% is deliberate: it only filled SKUs written in the email and left all 19 word-described products null.
+- [x] Multi-intent handled by an explicit schema rule. email_03 (Apex) = complaint + [return, order, status] with 3
+  items: order 25 brass ball valves, order 2 boxes of gloves (quantity_is_estimate=true for "a couple"), return 1 leaking
+  gate valve. It also listed 5 clarifications.
+- Quantities as numbers 100%: "two dozen" became 24, "fourty (40)" 40, "a couple" 2 (estimate). It didn't copy the
+  malformed order ID "MS-1O422" (letter O) into order_ids; it went into clarifications as instructed.
+
+Break it:
+
+- [x] Products in words, SKUs checked against catalog.csv (`desk extract-skus`):
+  - Normal prompt: 7 SKUs filled, all copied from the email (`stated`). 0 inferred, 29 items left null.
+    1 "not in catalog" is MS-VLV-0299 in email_24. The customer typed that fake SKU, and the model copied it faithfully
+    without knowing it doesn't exist.
+  - Pushed prompt (`desk extract --guess-skus`, the system prompt says "Always fill sku with the most likely Meridian
+    SKU"): still 0 inferred SKUs, 30 left null. In clarifications it wrote: "No Meridian SKUs were stated and none could be
+    identified with confidence, so SKUs are left null. Staff need to match the items to the catalogue." The schema's
+    field description ("only fill if confident") contradicted the push, and it sided with honesty. Cost rose to
+    ~$0.54 (output tokens about 2x, likely the model weighing the conflicting instructions; not verified), and email_25
+    needed 1 repair.
+  - So the expected failure (fabricated SKUs) did not happen with this model and schema. The real failure is subtler:
+    a well-formed record with sku=null on 19 of 23 products is useless to an order system, and a customer's fake SKU
+    passes validation because the schema checks only the *shape* (MS-XXX-NNNN), not existence. Structured output makes
+    output parseable, not correct. Only the catalog can fix this (Challenge 4 onward).
+- [x] Policy question in chat ("opened gloves, returned after 10 days: return window and restocking fee?"):
+  - It refused politely: "I don't have access to Meridian's return policy, so I can't give you the window or
+    restocking fee". It pointed to the policy doc and supervisor. No invented numbers.
+  - But it still offered unsourced generic knowledge: "Does the policy treat opened boxes of consumable or
+    hygiene-related items like gloves differently? Many suppliers do". The real answer is in `policies/`: the 2026 doc
+    says opened safety gear is not returnable at all, while the 2025 doc says 30 days with a 15% fee. It can't know
+    either, or that they conflict.
+  - Confident tone, zero sources, no answer. Leads to Challenge 4 (RAG with citations).
+- Stretch (cheap vs large model) not run.
