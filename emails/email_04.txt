@@ -1,0 +1,13 @@
+From: Venkat Rao <venkat.rao@deccanpumps.example>
+To: orders@meridiansupply.example
+Date: Mon, 30 Nov 2026 10:20:00 +0530
+Subject: New order - pump test bench
+
+Hi,
+
+We need two dozen half-inch stainless ball valves and 10 pressure gauges, the 0 to 10 bar ones with the bigger 100mm dial. Please confirm price and dispatch date.
+
+PO will follow once you confirm.
+
+Venkat Rao
+Deccan Pumps & Motors, Hyderabad

@@ -1,0 +1,25 @@
+From: Alok Tiwari <alok.tiwari@satpuracement.example>
+To: orders@meridiansupply.example
+Date: Mon, 30 Nov 2026 08:30:00 +0530
+Subject: Fwd: valve list for Phase 2
+
+Please quote and supply as per the list below from our site engineer. Bill to our usual account.
+
+Alok
+
+---------- Forwarded message ---------
+From: Ramesh Yadav <site.engineer@satpuracement.example>
+Date: Sat, 28 Nov 2026
+Subject: valve list for Phase 2
+
+Sir,
+
+For Phase 2 kiln cooling line we need:
+6 nos butterfly valves 3" (cast iron is ok)
+12 nos gate valves 1 inch brass
+about 20 metres of 2 inch copper pipe
+plus fittings as required (elbows mostly, maybe 30?)
+
+Also the gauges we got last time were reading wrong, can you check those?
+
+Ramesh

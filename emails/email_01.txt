@@ -1,0 +1,18 @@
+From: Sanjay Mehta <purchase@bharatfab.example>
+To: orders@meridiansupply.example
+Date: Mon, 30 Nov 2026 09:14:00 +0530
+Subject: PO-BFW-2291 - valves and fittings
+
+Hi team,
+
+Please process the following against our account (PO-BFW-2291):
+
+- MS-VLV-0200 x 40
+- MS-FIT-0110 x 120
+- MS-FST-0102 x 6 boxes
+
+Required by 12 December. Deliver to our Pune plant, gate 2, stores department.
+
+Regards,
+Sanjay Mehta
+Purchase Manager, Bharat Fabrication Works

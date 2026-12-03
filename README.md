@@ -9,6 +9,17 @@ pip install -e .
 cp .env.example .env   # then edit; .env is gitignored
 ```
 
+## Seed data (synthetic, shared by all challenges)
+```bash
+python scripts/make_seed.py   # regenerates catalog.csv, orders.db, seed/*.json (deterministic) and checks emails/policies
+```
+- `catalog.csv`: 195 products (SKUs like `MS-VLV-0200`, prices in INR, stock, hazmat flag, specs)
+- `orders.db`: SQLite with `customers`, `orders` (500, `MS-10001`..`MS-10500`, Sep-Nov 2026) and `order_lines`
+- `policies/`: 12 hand-written policy docs (4 tables; `returns.md` and `returns-and-exchanges-2026.md` contradict each other)
+- `emails/`: 30 hand-written customer emails, some messy (multi-intent, products in words, typos, fake IDs)
+- `seed/planted_mismatches.json`: the 10 planted pricing mismatches. `seed/manifest.json`: other ground truth.
+  These are answer keys for later challenges, so don't give them to the agent.
+
 ## Challenge 1
 ```bash
 desk ask "Explain AWS IAM in three simple sentences."
@@ -16,3 +27,12 @@ desk ask --provider azure "What is the capital of France?"
 DESK_SIMULATE_FAILURE=429 desk ask "hi"   # retries 3x, then fails clearly
 ```
 Primary provider: Bedrock (Converse API). Secondary: Azure Responses API.
+
+## Challenge 2
+```bash
+desk chat                         # interactive, streaming, keeps history
+desk chat --window-tokens 2000    # smaller sliding window
+desk chat --no-pin                # don't pin the first turn when the window slides
+```
+In chat: `/reset`, `/save <name>`, `/load <name>`, `/help`, `/exit`. Sessions are JSON in `sessions/` (gitignored).
+Each turn prints tokens in/out, time to first token, cost, a running session total and what the window sent.

@@ -1,0 +1,12 @@
+From: Deepa Menon <deepa.menon@sunriseinfra.example>
+To: orders@meridiansupply.example
+Date: Thu, 26 Nov 2026 10:05:00 +0530
+Subject: Return request - MS-10377
+
+Hi,
+
+We'd like to return the 25 PVC couplings (1 inch) from order MS-10377. They were ordered by mistake and are still sealed in the original bags. Please send an RMA number.
+
+Thank you,
+Deepa Menon
+Sunrise Infra Projects, Bengaluru

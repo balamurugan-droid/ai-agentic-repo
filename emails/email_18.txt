@@ -1,0 +1,12 @@
+From: Lokesh Gowda <lokesh.gowda@kaveriprocess.example>
+To: orders@meridiansupply.example
+Date: Fri, 27 Nov 2026 16:25:00 +0530
+Subject: Overcharged on MS-10215
+
+Hello,
+
+On our invoice for order MS-10215 the 2 inch brass ball valves (MS-VLV-0200, qty 20) were charged at Rs 2,100 each. Your catalog price is Rs 1,875. Please correct this and credit us the difference.
+
+Regards,
+Lokesh Gowda
+Accounts Payable, Kaveri Process Systems

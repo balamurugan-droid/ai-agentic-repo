@@ -1,0 +1,13 @@
+From: Karthik Raman <karthik.raman@cholaauto.example>
+To: orders@meridiansupply.example
+Date: Wed, 4 Nov 2026 09:50:00 +0530
+Subject: Wrong size received - MS-10302
+
+Hi,
+
+We ordered 1 inch brass unions on MS-10302 (30 pcs) but the box contains 1/2 inch unions. The label on the box says 1 inch. We have not opened the individual packs.
+
+Please send the correct size and collect these.
+
+Karthik Raman
+Chola Auto Components, Chennai

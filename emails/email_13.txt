@@ -1,0 +1,11 @@
+From: Imran Sheikh <imran@pinnaclehvac.example>
+To: orders@meridiansupply.example
+Date: Mon, 30 Nov 2026 12:15:00 +0530
+Subject: Order MS-10999 never arrived
+
+Hello,
+
+Our order MS-10999 was due last week and has not arrived. Nobody at your office has called us back. Please check and tell us when it will be delivered.
+
+Imran Sheikh
+Pinnacle HVAC Services, Mumbai

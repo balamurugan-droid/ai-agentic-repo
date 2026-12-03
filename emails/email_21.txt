@@ -1,0 +1,11 @@
+From: Apex Stores <stores@apexindustries.example>
+To: orders@meridiansupply.example
+Date: Mon, 30 Nov 2026 10:45:00 +0530
+Subject: MS-10479 - add items + ship date?
+
+Hi,
+
+Can you add 10 more of the 1 inch brass tees to order MS-10479 before it ships? And when will it actually ship? It was supposed to be with us by the 28th.
+
+Karthik
+Stores, Apex Industries

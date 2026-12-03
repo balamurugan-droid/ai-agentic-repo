@@ -1,0 +1,196 @@
+sku,name,category,unit_price_inr,uom,stock,hazmat,specs
+MS-VLV-0200,"Ball Valve, Brass, 2 in",Valves,1875.00,each,640,no,size_in=2; material=Brass; ends=NPT threaded; pressure_rating=PN25
+MS-VLV-0201,"Ball Valve, Brass, 1/2 in",Valves,420.00,each,0,no,size_in=0.5; material=Brass; ends=NPT threaded; pressure_rating=PN25
+MS-VLV-0202,"Ball Valve, Brass, 1 in",Valves,780.00,each,1041,no,size_in=1; material=Brass; ends=NPT threaded; pressure_rating=PN25
+MS-VLV-0203,"Ball Valve, Brass, 3 in",Valves,3400.00,each,488,no,size_in=3; material=Brass; ends=flanged; pressure_rating=PN25
+MS-VLV-0204,"Ball Valve, Stainless Steel 316, 1/2 in",Valves,800.00,each,0,no,size_in=0.5; material=Stainless Steel 316; ends=NPT threaded; pressure_rating=PN40
+MS-VLV-0205,"Ball Valve, Stainless Steel 316, 1 in",Valves,1480.00,each,78,no,size_in=1; material=Stainless Steel 316; ends=NPT threaded; pressure_rating=PN40
+MS-VLV-0206,"Ball Valve, Stainless Steel 316, 2 in",Valves,3560.00,each,1341,no,size_in=2; material=Stainless Steel 316; ends=NPT threaded; pressure_rating=PN40
+MS-VLV-0207,"Ball Valve, Stainless Steel 316, 3 in",Valves,6460.00,each,158,no,size_in=3; material=Stainless Steel 316; ends=flanged; pressure_rating=PN40
+MS-VLV-0208,"Ball Valve, Cast Iron, 1/2 in",Valves,335.00,each,1410,no,size_in=0.5; material=Cast Iron; ends=NPT threaded; pressure_rating=PN16
+MS-VLV-0209,"Ball Valve, Cast Iron, 1 in",Valves,625.00,each,1366,no,size_in=1; material=Cast Iron; ends=NPT threaded; pressure_rating=PN16
+MS-VLV-0210,"Ball Valve, Cast Iron, 2 in",Valves,1500.00,each,1025,no,size_in=2; material=Cast Iron; ends=NPT threaded; pressure_rating=PN16
+MS-VLV-0211,"Ball Valve, Cast Iron, 3 in",Valves,2720.00,each,910,no,size_in=3; material=Cast Iron; ends=flanged; pressure_rating=PN16
+MS-VLV-0212,"Gate Valve, Brass, 1/2 in",Valves,380.00,each,598,no,size_in=0.5; material=Brass; ends=NPT threaded; pressure_rating=PN25
+MS-VLV-0213,"Gate Valve, Brass, 1 in",Valves,700.00,each,300,no,size_in=1; material=Brass; ends=NPT threaded; pressure_rating=PN25
+MS-VLV-0214,"Gate Valve, Brass, 2 in",Valves,1690.00,each,1320,no,size_in=2; material=Brass; ends=NPT threaded; pressure_rating=PN25
+MS-VLV-0215,"Gate Valve, Brass, 3 in",Valves,3060.00,each,282,no,size_in=3; material=Brass; ends=flanged; pressure_rating=PN25
+MS-VLV-0216,"Gate Valve, Stainless Steel 316, 1/2 in",Valves,720.00,each,361,no,size_in=0.5; material=Stainless Steel 316; ends=NPT threaded; pressure_rating=PN40
+MS-VLV-0217,"Gate Valve, Stainless Steel 316, 1 in",Valves,1335.00,each,575,no,size_in=1; material=Stainless Steel 316; ends=NPT threaded; pressure_rating=PN40
+MS-VLV-0218,"Gate Valve, Stainless Steel 316, 2 in",Valves,3205.00,each,973,no,size_in=2; material=Stainless Steel 316; ends=NPT threaded; pressure_rating=PN40
+MS-VLV-0219,"Gate Valve, Stainless Steel 316, 3 in",Valves,5815.00,each,881,no,size_in=3; material=Stainless Steel 316; ends=flanged; pressure_rating=PN40
+MS-VLV-0220,"Gate Valve, Cast Iron, 1/2 in",Valves,300.00,each,166,no,size_in=0.5; material=Cast Iron; ends=NPT threaded; pressure_rating=PN16
+MS-VLV-0221,"Gate Valve, Cast Iron, 1 in",Valves,560.00,each,1471,no,size_in=1; material=Cast Iron; ends=NPT threaded; pressure_rating=PN16
+MS-VLV-0222,"Gate Valve, Cast Iron, 2 in",Valves,1350.00,each,884,no,size_in=2; material=Cast Iron; ends=NPT threaded; pressure_rating=PN16
+MS-VLV-0223,"Gate Valve, Cast Iron, 3 in",Valves,2450.00,each,1240,no,size_in=3; material=Cast Iron; ends=flanged; pressure_rating=PN16
+MS-VLV-0224,"Globe Valve, Brass, 1/2 in",Valves,485.00,each,574,no,size_in=0.5; material=Brass; ends=NPT threaded; pressure_rating=PN25
+MS-VLV-0225,"Globe Valve, Brass, 1 in",Valves,895.00,each,933,no,size_in=1; material=Brass; ends=NPT threaded; pressure_rating=PN25
+MS-VLV-0226,"Globe Valve, Brass, 2 in",Valves,2155.00,each,961,no,size_in=2; material=Brass; ends=NPT threaded; pressure_rating=PN25
+MS-VLV-0227,"Globe Valve, Brass, 3 in",Valves,3910.00,each,815,no,size_in=3; material=Brass; ends=flanged; pressure_rating=PN25
+MS-VLV-0228,"Globe Valve, Stainless Steel 316, 1/2 in",Valves,920.00,each,635,no,size_in=0.5; material=Stainless Steel 316; ends=NPT threaded; pressure_rating=PN40
+MS-VLV-0229,"Globe Valve, Stainless Steel 316, 1 in",Valves,1705.00,each,777,no,size_in=1; material=Stainless Steel 316; ends=NPT threaded; pressure_rating=PN40
+MS-VLV-0230,"Globe Valve, Stainless Steel 316, 2 in",Valves,4095.00,each,250,no,size_in=2; material=Stainless Steel 316; ends=NPT threaded; pressure_rating=PN40
+MS-VLV-0231,"Globe Valve, Stainless Steel 316, 3 in",Valves,7430.00,each,0,no,size_in=3; material=Stainless Steel 316; ends=flanged; pressure_rating=PN40
+MS-VLV-0232,"Globe Valve, Cast Iron, 1/2 in",Valves,385.00,each,333,no,size_in=0.5; material=Cast Iron; ends=NPT threaded; pressure_rating=PN16
+MS-VLV-0233,"Globe Valve, Cast Iron, 1 in",Valves,720.00,each,151,no,size_in=1; material=Cast Iron; ends=NPT threaded; pressure_rating=PN16
+MS-VLV-0234,"Globe Valve, Cast Iron, 2 in",Valves,1725.00,each,1292,no,size_in=2; material=Cast Iron; ends=NPT threaded; pressure_rating=PN16
+MS-VLV-0235,"Globe Valve, Cast Iron, 3 in",Valves,3130.00,each,512,no,size_in=3; material=Cast Iron; ends=flanged; pressure_rating=PN16
+MS-VLV-0236,"Check Valve, Brass, 1/2 in",Valves,355.00,each,834,no,size_in=0.5; material=Brass; ends=NPT threaded; pressure_rating=PN25
+MS-VLV-0237,"Check Valve, Brass, 1 in",Valves,665.00,each,292,no,size_in=1; material=Brass; ends=NPT threaded; pressure_rating=PN25
+MS-VLV-0238,"Check Valve, Brass, 2 in",Valves,1595.00,each,876,no,size_in=2; material=Brass; ends=NPT threaded; pressure_rating=PN25
+MS-VLV-0239,"Check Valve, Brass, 3 in",Valves,2890.00,each,370,no,size_in=3; material=Brass; ends=flanged; pressure_rating=PN25
+MS-VLV-0240,"Check Valve, Stainless Steel 316, 1/2 in",Valves,680.00,each,404,no,size_in=0.5; material=Stainless Steel 316; ends=NPT threaded; pressure_rating=PN40
+MS-VLV-0241,"Check Valve, Stainless Steel 316, 1 in",Valves,1260.00,each,140,no,size_in=1; material=Stainless Steel 316; ends=NPT threaded; pressure_rating=PN40
+MS-VLV-0242,"Check Valve, Stainless Steel 316, 2 in",Valves,3030.00,each,862,no,size_in=2; material=Stainless Steel 316; ends=NPT threaded; pressure_rating=PN40
+MS-VLV-0243,"Check Valve, Stainless Steel 316, 3 in",Valves,5490.00,each,1045,no,size_in=3; material=Stainless Steel 316; ends=flanged; pressure_rating=PN40
+MS-VLV-0244,"Check Valve, Cast Iron, 1/2 in",Valves,285.00,each,1175,no,size_in=0.5; material=Cast Iron; ends=NPT threaded; pressure_rating=PN16
+MS-VLV-0245,"Check Valve, Cast Iron, 1 in",Valves,530.00,each,545,no,size_in=1; material=Cast Iron; ends=NPT threaded; pressure_rating=PN16
+MS-VLV-0246,"Check Valve, Cast Iron, 2 in",Valves,1275.00,each,151,no,size_in=2; material=Cast Iron; ends=NPT threaded; pressure_rating=PN16
+MS-VLV-0247,"Check Valve, Cast Iron, 3 in",Valves,2310.00,each,995,no,size_in=3; material=Cast Iron; ends=flanged; pressure_rating=PN16
+MS-VLV-0248,"Butterfly Valve, Brass, 1/2 in",Valves,460.00,each,55,no,size_in=0.5; material=Brass; ends=wafer; pressure_rating=PN16
+MS-VLV-0249,"Butterfly Valve, Brass, 1 in",Valves,860.00,each,970,no,size_in=1; material=Brass; ends=wafer; pressure_rating=PN16
+MS-VLV-0250,"Butterfly Valve, Brass, 2 in",Valves,2060.00,each,842,no,size_in=2; material=Brass; ends=wafer; pressure_rating=PN16
+MS-VLV-0251,"Butterfly Valve, Brass, 3 in",Valves,3740.00,each,555,no,size_in=3; material=Brass; ends=wafer; pressure_rating=PN16
+MS-VLV-0252,"Butterfly Valve, Stainless Steel 316, 1/2 in",Valves,880.00,each,811,no,size_in=0.5; material=Stainless Steel 316; ends=wafer; pressure_rating=PN16
+MS-VLV-0253,"Butterfly Valve, Stainless Steel 316, 1 in",Valves,1630.00,each,441,no,size_in=1; material=Stainless Steel 316; ends=wafer; pressure_rating=PN16
+MS-VLV-0254,"Butterfly Valve, Stainless Steel 316, 2 in",Valves,3920.00,each,0,no,size_in=2; material=Stainless Steel 316; ends=wafer; pressure_rating=PN16
+MS-VLV-0255,"Butterfly Valve, Stainless Steel 316, 3 in",Valves,7105.00,each,1262,no,size_in=3; material=Stainless Steel 316; ends=wafer; pressure_rating=PN16
+MS-VLV-0256,"Butterfly Valve, Cast Iron, 1/2 in",Valves,370.00,each,730,no,size_in=0.5; material=Cast Iron; ends=wafer; pressure_rating=PN16
+MS-VLV-0257,"Butterfly Valve, Cast Iron, 1 in",Valves,685.00,each,0,no,size_in=1; material=Cast Iron; ends=wafer; pressure_rating=PN16
+MS-VLV-0258,"Butterfly Valve, Cast Iron, 2 in",Valves,1650.00,each,552,no,size_in=2; material=Cast Iron; ends=wafer; pressure_rating=PN16
+MS-VLV-0259,"Butterfly Valve, Cast Iron, 3 in",Valves,2990.00,each,0,no,size_in=3; material=Cast Iron; ends=wafer; pressure_rating=PN16
+MS-FIT-0100,"Elbow 90 deg, Brass, 1/2 in",Fittings,60.00,each,834,no,size_in=0.5; material=Brass; ends=NPT threaded
+MS-FIT-0101,"Elbow 90 deg, Brass, 1 in",Fittings,110.00,each,863,no,size_in=1; material=Brass; ends=NPT threaded
+MS-FIT-0102,"Elbow 90 deg, Brass, 2 in",Fittings,260.00,each,834,no,size_in=2; material=Brass; ends=NPT threaded
+MS-FIT-0103,"Elbow 90 deg, Stainless Steel 304, 1/2 in",Fittings,95.00,each,1445,no,size_in=0.5; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0104,"Elbow 90 deg, Stainless Steel 304, 1 in",Fittings,175.00,each,1256,no,size_in=1; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0105,"Elbow 90 deg, Stainless Steel 304, 2 in",Fittings,415.00,each,471,no,size_in=2; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0106,"Elbow 90 deg, PVC, 1/2 in",Fittings,15.00,each,922,no,size_in=0.5; material=PVC; ends=solvent weld
+MS-FIT-0107,"Elbow 90 deg, PVC, 1 in",Fittings,30.00,each,343,no,size_in=1; material=PVC; ends=solvent weld
+MS-FIT-0108,"Elbow 90 deg, PVC, 2 in",Fittings,65.00,each,1409,no,size_in=2; material=PVC; ends=solvent weld
+MS-FIT-0109,"Tee, Brass, 1/2 in",Fittings,80.00,each,417,no,size_in=0.5; material=Brass; ends=NPT threaded
+MS-FIT-0110,"Tee, Brass, 1 in",Fittings,145.00,each,410,no,size_in=1; material=Brass; ends=NPT threaded
+MS-FIT-0111,"Tee, Brass, 2 in",Fittings,340.00,each,1150,no,size_in=2; material=Brass; ends=NPT threaded
+MS-FIT-0112,"Tee, Stainless Steel 304, 1/2 in",Fittings,125.00,each,215,no,size_in=0.5; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0113,"Tee, Stainless Steel 304, 1 in",Fittings,230.00,each,329,no,size_in=1; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0114,"Tee, Stainless Steel 304, 2 in",Fittings,540.00,each,819,no,size_in=2; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0115,"Tee, PVC, 1/2 in",Fittings,20.00,each,529,no,size_in=0.5; material=PVC; ends=solvent weld
+MS-FIT-0116,"Tee, PVC, 1 in",Fittings,35.00,each,1256,no,size_in=1; material=PVC; ends=solvent weld
+MS-FIT-0117,"Tee, PVC, 2 in",Fittings,85.00,each,0,no,size_in=2; material=PVC; ends=solvent weld
+MS-FIT-0118,"Coupling, Brass, 1/2 in",Fittings,50.00,each,255,no,size_in=0.5; material=Brass; ends=NPT threaded
+MS-FIT-0119,"Coupling, Brass, 1 in",Fittings,90.00,each,987,no,size_in=1; material=Brass; ends=NPT threaded
+MS-FIT-0120,"Coupling, Brass, 2 in",Fittings,210.00,each,1084,no,size_in=2; material=Brass; ends=NPT threaded
+MS-FIT-0121,"Coupling, Stainless Steel 304, 1/2 in",Fittings,75.00,each,512,no,size_in=0.5; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0122,"Coupling, Stainless Steel 304, 1 in",Fittings,140.00,each,996,no,size_in=1; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0123,"Coupling, Stainless Steel 304, 2 in",Fittings,335.00,each,1056,no,size_in=2; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0124,"Coupling, PVC, 1/2 in",Fittings,10.00,each,0,no,size_in=0.5; material=PVC; ends=solvent weld
+MS-FIT-0125,"Coupling, PVC, 1 in",Fittings,20.00,each,1013,no,size_in=1; material=PVC; ends=solvent weld
+MS-FIT-0126,"Coupling, PVC, 2 in",Fittings,50.00,each,688,no,size_in=2; material=PVC; ends=solvent weld
+MS-FIT-0127,"Union, Brass, 1/2 in",Fittings,110.00,each,1119,no,size_in=0.5; material=Brass; ends=NPT threaded
+MS-FIT-0128,"Union, Brass, 1 in",Fittings,200.00,each,95,no,size_in=1; material=Brass; ends=NPT threaded
+MS-FIT-0129,"Union, Brass, 2 in",Fittings,470.00,each,757,no,size_in=2; material=Brass; ends=NPT threaded
+MS-FIT-0130,"Union, Stainless Steel 304, 1/2 in",Fittings,175.00,each,344,no,size_in=0.5; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0131,"Union, Stainless Steel 304, 1 in",Fittings,315.00,each,1268,no,size_in=1; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0132,"Union, Stainless Steel 304, 2 in",Fittings,750.00,each,120,no,size_in=2; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0133,"Union, PVC, 1/2 in",Fittings,25.00,each,447,no,size_in=0.5; material=PVC; ends=solvent weld
+MS-FIT-0134,"Union, PVC, 1 in",Fittings,50.00,each,595,no,size_in=1; material=PVC; ends=solvent weld
+MS-FIT-0135,"Union, PVC, 2 in",Fittings,115.00,each,467,no,size_in=2; material=PVC; ends=solvent weld
+MS-FIT-0136,"Reducer, Brass, 1/2 in x 1/4 in",Fittings,65.00,each,967,no,size_in=0.5; material=Brass; ends=NPT threaded
+MS-FIT-0137,"Reducer, Brass, 1 in x 1/2 in",Fittings,120.00,each,462,no,size_in=1; material=Brass; ends=NPT threaded
+MS-FIT-0138,"Reducer, Brass, 2 in x 1 in",Fittings,285.00,each,914,no,size_in=2; material=Brass; ends=NPT threaded
+MS-FIT-0139,"Reducer, Stainless Steel 304, 1/2 in x 1/4 in",Fittings,105.00,each,201,no,size_in=0.5; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0140,"Reducer, Stainless Steel 304, 1 in x 1/2 in",Fittings,195.00,each,57,no,size_in=1; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0141,"Reducer, Stainless Steel 304, 2 in x 1 in",Fittings,460.00,each,1461,no,size_in=2; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0142,"Reducer, PVC, 1/2 in x 1/4 in",Fittings,15.00,each,741,no,size_in=0.5; material=PVC; ends=solvent weld
+MS-FIT-0143,"Reducer, PVC, 1 in x 1/2 in",Fittings,30.00,each,224,no,size_in=1; material=PVC; ends=solvent weld
+MS-FIT-0144,"Reducer, PVC, 2 in x 1 in",Fittings,70.00,each,1142,no,size_in=2; material=PVC; ends=solvent weld
+MS-FIT-0145,"Cap, Brass, 1/2 in",Fittings,35.00,each,398,no,size_in=0.5; material=Brass; ends=NPT threaded
+MS-FIT-0146,"Cap, Brass, 1 in",Fittings,65.00,each,992,no,size_in=1; material=Brass; ends=NPT threaded
+MS-FIT-0147,"Cap, Brass, 2 in",Fittings,155.00,each,1456,no,size_in=2; material=Brass; ends=NPT threaded
+MS-FIT-0148,"Cap, Stainless Steel 304, 1/2 in",Fittings,60.00,each,1073,no,size_in=0.5; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0149,"Cap, Stainless Steel 304, 1 in",Fittings,105.00,each,485,no,size_in=1; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0150,"Cap, Stainless Steel 304, 2 in",Fittings,250.00,each,988,no,size_in=2; material=Stainless Steel 304; ends=NPT threaded
+MS-FIT-0151,"Cap, PVC, 1/2 in",Fittings,10.00,each,413,no,size_in=0.5; material=PVC; ends=solvent weld
+MS-FIT-0152,"Cap, PVC, 1 in",Fittings,15.00,each,546,no,size_in=1; material=PVC; ends=solvent weld
+MS-FIT-0153,"Cap, PVC, 2 in",Fittings,40.00,each,578,no,size_in=2; material=PVC; ends=solvent weld
+MS-PIP-0100,"Pipe, PVC Schedule 40, 1/2 in, 3 m length",Pipe,180.00,length (3 m),1324,no,size_in=0.5; material=PVC Schedule 40; length_m=3
+MS-PIP-0101,"Pipe, PVC Schedule 40, 1 in, 3 m length",Pipe,320.00,length (3 m),1092,no,size_in=1; material=PVC Schedule 40; length_m=3
+MS-PIP-0102,"Pipe, PVC Schedule 40, 2 in, 3 m length",Pipe,690.00,length (3 m),1066,no,size_in=2; material=PVC Schedule 40; length_m=3
+MS-PIP-0103,"Pipe, PVC Schedule 80, 1/2 in, 3 m length",Pipe,260.00,length (3 m),0,no,size_in=0.5; material=PVC Schedule 80; length_m=3
+MS-PIP-0104,"Pipe, PVC Schedule 80, 1 in, 3 m length",Pipe,450.00,length (3 m),67,no,size_in=1; material=PVC Schedule 80; length_m=3
+MS-PIP-0105,"Pipe, PVC Schedule 80, 2 in, 3 m length",Pipe,960.00,length (3 m),314,no,size_in=2; material=PVC Schedule 80; length_m=3
+MS-PIP-0106,"Pipe, Copper Type L, 1/2 in, 3 m length",Pipe,1450.00,length (3 m),388,no,size_in=0.5; material=Copper Type L; length_m=3
+MS-PIP-0107,"Pipe, Copper Type L, 1 in, 3 m length",Pipe,2900.00,length (3 m),598,no,size_in=1; material=Copper Type L; length_m=3
+MS-PIP-0108,"Pipe, Copper Type L, 2 in, 3 m length",Pipe,6800.00,length (3 m),212,no,size_in=2; material=Copper Type L; length_m=3
+MS-PIP-0109,"Pipe, Galvanised Steel, 1/2 in, 3 m length",Pipe,620.00,length (3 m),845,no,size_in=0.5; material=Galvanised Steel; length_m=3
+MS-PIP-0110,"Pipe, Galvanised Steel, 1 in, 3 m length",Pipe,1150.00,length (3 m),0,no,size_in=1; material=Galvanised Steel; length_m=3
+MS-PIP-0111,"Pipe, Galvanised Steel, 2 in, 3 m length",Pipe,2600.00,length (3 m),0,no,size_in=2; material=Galvanised Steel; length_m=3
+MS-PIP-0112,"Pipe, Stainless Steel 304 Seamless, 1/2 in, 3 m length",Pipe,1900.00,length (3 m),1494,no,size_in=0.5; material=Stainless Steel 304 Seamless; length_m=3
+MS-PIP-0113,"Pipe, Stainless Steel 304 Seamless, 1 in, 3 m length",Pipe,3700.00,length (3 m),0,no,size_in=1; material=Stainless Steel 304 Seamless; length_m=3
+MS-PIP-0114,"Pipe, Stainless Steel 304 Seamless, 2 in, 3 m length",Pipe,8800.00,length (3 m),1050,no,size_in=2; material=Stainless Steel 304 Seamless; length_m=3
+MS-FST-0100,"Hex Bolt, M8, Zinc Plated, Box of 100",Fasteners,450.00,box of 100,562,no,thread=M8; finish=zinc plated; pack=100
+MS-FST-0101,"Hex Bolt, M10, Zinc Plated, Box of 100",Fasteners,610.00,box of 100,186,no,thread=M10; finish=zinc plated; pack=100
+MS-FST-0102,"Hex Bolt, M12, Zinc Plated, Box of 100",Fasteners,810.00,box of 100,391,no,thread=M12; finish=zinc plated; pack=100
+MS-FST-0103,"Hex Bolt, M16, Zinc Plated, Box of 100",Fasteners,1305.00,box of 100,874,no,thread=M16; finish=zinc plated; pack=100
+MS-FST-0104,"Hex Nut, M8, Zinc Plated, Box of 100",Fasteners,180.00,box of 100,134,no,thread=M8; finish=zinc plated; pack=100
+MS-FST-0105,"Hex Nut, M10, Zinc Plated, Box of 100",Fasteners,245.00,box of 100,1428,no,thread=M10; finish=zinc plated; pack=100
+MS-FST-0106,"Hex Nut, M12, Zinc Plated, Box of 100",Fasteners,325.00,box of 100,1079,no,thread=M12; finish=zinc plated; pack=100
+MS-FST-0107,"Hex Nut, M16, Zinc Plated, Box of 100",Fasteners,520.00,box of 100,0,no,thread=M16; finish=zinc plated; pack=100
+MS-FST-0108,"Flat Washer, M8, Zinc Plated, Box of 100",Fasteners,90.00,box of 100,159,no,thread=M8; finish=zinc plated; pack=100
+MS-FST-0109,"Flat Washer, M10, Zinc Plated, Box of 100",Fasteners,120.00,box of 100,401,no,thread=M10; finish=zinc plated; pack=100
+MS-FST-0110,"Flat Washer, M12, Zinc Plated, Box of 100",Fasteners,160.00,box of 100,911,no,thread=M12; finish=zinc plated; pack=100
+MS-FST-0111,"Flat Washer, M16, Zinc Plated, Box of 100",Fasteners,260.00,box of 100,0,no,thread=M16; finish=zinc plated; pack=100
+MS-FST-0112,"Lock Washer, M8, Zinc Plated, Box of 100",Fasteners,110.00,box of 100,191,no,thread=M8; finish=zinc plated; pack=100
+MS-FST-0113,"Lock Washer, M10, Zinc Plated, Box of 100",Fasteners,150.00,box of 100,1072,no,thread=M10; finish=zinc plated; pack=100
+MS-FST-0114,"Lock Washer, M12, Zinc Plated, Box of 100",Fasteners,200.00,box of 100,92,no,thread=M12; finish=zinc plated; pack=100
+MS-FST-0115,"Lock Washer, M16, Zinc Plated, Box of 100",Fasteners,320.00,box of 100,567,no,thread=M16; finish=zinc plated; pack=100
+MS-FST-0116,"Anchor Bolt, M8, Zinc Plated, Box of 100",Fasteners,1350.00,box of 100,497,no,thread=M8; finish=zinc plated; pack=100
+MS-FST-0117,"Anchor Bolt, M10, Zinc Plated, Box of 100",Fasteners,1825.00,box of 100,1223,no,thread=M10; finish=zinc plated; pack=100
+MS-FST-0118,"Anchor Bolt, M12, Zinc Plated, Box of 100",Fasteners,2430.00,box of 100,1445,no,thread=M12; finish=zinc plated; pack=100
+MS-FST-0119,"Anchor Bolt, M16, Zinc Plated, Box of 100",Fasteners,3915.00,box of 100,0,no,thread=M16; finish=zinc plated; pack=100
+MS-FST-0120,"Socket Head Cap Screw, M8, Zinc Plated, Box of 100",Fasteners,620.00,box of 100,1405,no,thread=M8; finish=zinc plated; pack=100
+MS-FST-0121,"Socket Head Cap Screw, M10, Zinc Plated, Box of 100",Fasteners,835.00,box of 100,782,no,thread=M10; finish=zinc plated; pack=100
+MS-FST-0122,"Socket Head Cap Screw, M12, Zinc Plated, Box of 100",Fasteners,1115.00,box of 100,816,no,thread=M12; finish=zinc plated; pack=100
+MS-FST-0123,"Socket Head Cap Screw, M16, Zinc Plated, Box of 100",Fasteners,1800.00,box of 100,1063,no,thread=M16; finish=zinc plated; pack=100
+MS-SAF-0100,"Nitrile Gloves, Blue, Size S, Box of 100",Safety,650.00,box of 100,483,no,size=S; colour=blue; material=nitrile; powder_free=yes
+MS-SAF-0101,"Nitrile Gloves, Blue, Size M, Box of 100",Safety,650.00,box of 100,814,no,size=M; colour=blue; material=nitrile; powder_free=yes
+MS-SAF-0102,"Nitrile Gloves, Blue, Size L, Box of 100",Safety,650.00,box of 100,0,no,size=L; colour=blue; material=nitrile; powder_free=yes
+MS-SAF-0103,"Nitrile Gloves, Blue, Size XL, Box of 100",Safety,650.00,box of 100,815,no,size=XL; colour=blue; material=nitrile; powder_free=yes
+MS-SAF-0104,"Cut-Resistant Gloves, Level 5, Size M",Safety,420.00,pair,90,no,size=M; cut_level=EN388 level 5
+MS-SAF-0105,"Cut-Resistant Gloves, Level 5, Size L",Safety,420.00,pair,1110,no,size=L; cut_level=EN388 level 5
+MS-SAF-0106,"Cut-Resistant Gloves, Level 5, Size XL",Safety,420.00,pair,1103,no,size=XL; cut_level=EN388 level 5
+MS-SAF-0107,"Safety Glasses, Clear Lens",Safety,180.00,each,244,no,lens=clear; standard=EN166
+MS-SAF-0108,"Safety Glasses, Tinted Lens",Safety,220.00,each,181,no,lens=tinted; standard=EN166
+MS-SAF-0109,"Hard Hat, White",Safety,350.00,each,771,no,colour=white; standard=IS 2925
+MS-SAF-0110,"Hard Hat, Yellow",Safety,350.00,each,0,no,colour=yellow; standard=IS 2925
+MS-SAF-0111,"Hard Hat, Blue",Safety,350.00,each,581,no,colour=blue; standard=IS 2925
+MS-SAF-0112,"Ear Muffs, 28 dB",Safety,890.00,each,1437,no,snr_db=28
+MS-SAF-0113,"Ear Plugs, Foam, Box of 200 pairs",Safety,1450.00,box of 200 pairs,40,no,snr_db=33
+MS-SAF-0114,"Hi-Vis Vest, Class 2, Size M",Safety,240.00,each,575,no,size=M; colour=fluorescent orange
+MS-SAF-0115,"Hi-Vis Vest, Class 2, Size L",Safety,240.00,each,24,no,size=L; colour=fluorescent orange
+MS-SAF-0116,"Hi-Vis Vest, Class 2, Size XL",Safety,240.00,each,198,no,size=XL; colour=fluorescent orange
+MS-SAF-0117,"Safety Boots, Steel Toe, UK 7",Safety,2450.00,pair,840,no,size_uk=7; toe=steel
+MS-SAF-0118,"Safety Boots, Steel Toe, UK 8",Safety,2450.00,pair,1330,no,size_uk=8; toe=steel
+MS-SAF-0119,"Safety Boots, Steel Toe, UK 9",Safety,2450.00,pair,1189,no,size_uk=9; toe=steel
+MS-SAF-0120,"Safety Boots, Steel Toe, UK 10",Safety,2450.00,pair,1237,no,size_uk=10; toe=steel
+MS-SAF-0121,"Safety Boots, Steel Toe, UK 11",Safety,2450.00,pair,726,no,size_uk=11; toe=steel
+MS-REG-0100,"Pressure Regulator, Brass, 1/2 in",Regulators & Gauges,2100.00,each,1189,no,size_in=0.5; material=Brass; outlet_range_bar=0.5-8
+MS-REG-0101,"Pressure Regulator, Brass, 1 in",Regulators & Gauges,3600.00,each,150,no,size_in=1; material=Brass; outlet_range_bar=0.5-8
+MS-REG-0102,"Pressure Regulator, Brass, 2 in",Regulators & Gauges,7900.00,each,64,no,size_in=2; material=Brass; outlet_range_bar=0.5-8
+MS-REG-0103,"Pressure Regulator, Stainless Steel, 1/2 in",Regulators & Gauges,3780.00,each,858,no,size_in=0.5; material=Stainless Steel; outlet_range_bar=0.5-8
+MS-REG-0104,"Pressure Regulator, Stainless Steel, 1 in",Regulators & Gauges,6480.00,each,245,no,size_in=1; material=Stainless Steel; outlet_range_bar=0.5-8
+MS-REG-0105,"Pressure Regulator, Stainless Steel, 2 in",Regulators & Gauges,14220.00,each,491,no,size_in=2; material=Stainless Steel; outlet_range_bar=0.5-8
+MS-REG-0106,"Pressure Gauge, 0-10 bar, 63 mm Dial",Regulators & Gauges,650.00,each,0,no,range=0-10 bar; dial=63 mm; connection=1/4 in NPT
+MS-REG-0107,"Pressure Gauge, 0-10 bar, 100 mm Dial",Regulators & Gauges,980.00,each,85,no,range=0-10 bar; dial=100 mm; connection=1/4 in NPT
+MS-REG-0108,"Pressure Gauge, 0-25 bar, 63 mm Dial",Regulators & Gauges,715.00,each,1316,no,range=0-25 bar; dial=63 mm; connection=1/4 in NPT
+MS-REG-0109,"Pressure Gauge, 0-25 bar, 100 mm Dial",Regulators & Gauges,1080.00,each,1014,no,range=0-25 bar; dial=100 mm; connection=1/4 in NPT
+MS-SEA-0100,"PTFE Thread Seal Tape, 12 mm x 10 m",Sealants & Chemicals,35.00,roll,129,no,width_mm=12; length_m=10
+MS-SEA-0101,"PTFE Thread Seal Tape, 19 mm x 15 m",Sealants & Chemicals,60.00,roll,1212,no,width_mm=19; length_m=15
+MS-SEA-0102,"Anaerobic Thread Sealant, 50 ml",Sealants & Chemicals,420.00,tube,1197,yes,volume_ml=50; un_number=UN3082
+MS-SEA-0103,"Anaerobic Thread Sealant, 250 ml",Sealants & Chemicals,1650.00,bottle,481,yes,volume_ml=250; un_number=UN3082
+MS-SEA-0104,"PVC Solvent Cement, 250 ml",Sealants & Chemicals,310.00,tin,270,yes,volume_ml=250; un_number=UN1133; flammable=yes
+MS-SEA-0105,"PVC Solvent Cement, 500 ml",Sealants & Chemicals,560.00,tin,814,yes,volume_ml=500; un_number=UN1133; flammable=yes
+MS-SEA-0106,"PVC Primer, 500 ml",Sealants & Chemicals,480.00,tin,1394,yes,volume_ml=500; un_number=UN1993; flammable=yes
+MS-SEA-0107,"Leak Detector Spray, 400 ml Aerosol",Sealants & Chemicals,390.00,can,1102,yes,volume_ml=400; un_number=UN1950; aerosol=yes
+MS-SEA-0108,"Compressed Fibre Gasket Sheet, 1.5 mm, 1 m x 1 m",Sealants & Chemicals,2200.00,sheet,1049,no,thickness_mm=1.5
+MS-SEA-0109,"Cutting and Threading Oil, 1 L",Sealants & Chemicals,640.00,can,1003,yes,volume_l=1; un_number=UN3082

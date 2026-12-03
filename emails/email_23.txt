@@ -1,0 +1,11 @@
+From: Harpreet Singh <harpreet@qualitydairy.example>
+To: orders@meridiansupply.example
+Date: Fri, 27 Nov 2026 12:40:00 +0530
+Subject: Return gloves
+
+Hello,
+
+We bought 5 pairs of the cut-resistant gloves (level 5, size M) on 20 November. One of our technicians tried a pair on and they are too small for everyone. We would like to return all 5 pairs, or exchange them for size XL.
+
+Harpreet Singh
+Quality Dairy Equipment, Ludhiana

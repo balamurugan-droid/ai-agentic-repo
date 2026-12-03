@@ -1,0 +1,12 @@
+From: Fathima Rahman <ops@malabarspices.example>
+To: orders@meridiansupply.example
+Date: Thu, 26 Nov 2026 15:35:00 +0530
+Subject: Return window question
+
+Hello,
+
+Quick question before we place a large order: what is Meridian's return window for opened items, and is there a restocking fee?
+
+Thanks,
+Fathima Rahman
+Operations, Malabar Spices Export

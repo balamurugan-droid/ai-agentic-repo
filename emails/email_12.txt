@@ -1,0 +1,12 @@
+From: Suresh Babu <suresh@lakshmiagro.example>
+To: orders@meridiansupply.example
+Date: Fri, 27 Nov 2026 17:40:00 +0530
+Subject: order
+
+hi
+
+pls send fourty (40) rolls of the ptfe tape, the small one, and one hundred hex bolts M12 - the box ones. also 5 cans of that threading oil.
+
+thx
+suresh
+lakshmi agro, coimbatore

@@ -1,0 +1,16 @@
+From: Gurmeet Kaur <gurmeet@yamunasteel.example>
+To: orders@meridiansupply.example
+Date: Sun, 29 Nov 2026 09:30:00 +0530
+Subject: Damaged goods on order MS-10405
+
+Dear Meridian team,
+
+Order MS-10405 arrived yesterday. Of the 8 cast iron gate valves (3 inch), 3 have cracked bodies near the flange. The outer cartons were dented and our receiving clerk noted this on the VRL delivery slip. Photos attached.
+
+Please arrange replacements urgently. We cannot install cracked valves.
+
+Regards,
+Gurmeet Kaur
+Yamuna Steel Fabricators, Faridabad
+
+[Attachments: IMG_2201.jpg, IMG_2202.jpg, IMG_2203.jpg]

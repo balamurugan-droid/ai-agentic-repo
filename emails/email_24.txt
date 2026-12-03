@@ -1,0 +1,11 @@
+From: Arjun Malhotra <arjun@fortunecold.example>
+To: orders@meridiansupply.example
+Date: Mon, 30 Nov 2026 14:50:00 +0530
+Subject: Titanium ball valves
+
+Hi,
+
+We need 10 titanium ball valves, 2 inch, for a brine line. I think your code is MS-VLV-0299? If not, please suggest the closest thing you have that handles brine.
+
+Arjun Malhotra
+Fortune Cold Chain, Gurugram

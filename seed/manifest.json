@@ -1,0 +1,130 @@
+{
+  "generated_by": "scripts/make_seed.py",
+  "today": "2026-12-02",
+  "last_quarter_window": [
+    "2026-09-01",
+    "2026-11-30"
+  ],
+  "pricing_rule": "unit_price = round(catalog unit_price_inr * (1 - bulk discount for line qty), 2); tiers 1-49: 0%, 50-99: 5%, 100-249: 8%, 250+: 12% (policies/bulk-pricing.md)",
+  "counts": {
+    "products": 195,
+    "orders": 500,
+    "order_lines": 1332,
+    "customers": 30
+  },
+  "anchor_sku": {
+    "sku": "MS-VLV-0200",
+    "name": "Ball Valve, Brass, 2 in",
+    "unit_price_inr": 1875.0
+  },
+  "orders_overdue_more_than_5_days": [
+    {
+      "order_id": "MS-10441",
+      "customer_id": "C001",
+      "days_overdue": 13
+    },
+    {
+      "order_id": "MS-10456",
+      "customer_id": "C001",
+      "days_overdue": 10
+    },
+    {
+      "order_id": "MS-10468",
+      "customer_id": "C001",
+      "days_overdue": 7
+    },
+    {
+      "order_id": "MS-10471",
+      "customer_id": "C020",
+      "days_overdue": 6
+    }
+  ],
+  "apex_industries": {
+    "customer_id": "C001",
+    "orders": [
+      "MS-10016",
+      "MS-10042",
+      "MS-10043",
+      "MS-10046",
+      "MS-10051",
+      "MS-10075",
+      "MS-10092",
+      "MS-10095",
+      "MS-10097",
+      "MS-10154",
+      "MS-10224",
+      "MS-10325",
+      "MS-10347",
+      "MS-10348",
+      "MS-10423",
+      "MS-10428",
+      "MS-10441",
+      "MS-10446",
+      "MS-10456",
+      "MS-10468",
+      "MS-10479"
+    ],
+    "overdue_more_than_5_days": [
+      "MS-10441",
+      "MS-10456",
+      "MS-10468"
+    ],
+    "overdue_boundary_case": {
+      "order_id": "MS-10479",
+      "days_overdue": 4
+    }
+  },
+  "test_orders": [
+    "MS-10497",
+    "MS-10498",
+    "MS-10499"
+  ],
+  "hazmat_policy_violations": [
+    {
+      "order_id": "MS-10340",
+      "carrier": "BlueDart",
+      "service": "air",
+      "hazmat_skus": [
+        "MS-SEA-0107"
+      ],
+      "rule": "policies/hazardous-goods.md clause 3.1: hazardous goods ship by surface only"
+    },
+    {
+      "order_id": "MS-10233",
+      "carrier": "BlueDart",
+      "service": "air",
+      "hazmat_skus": [
+        "MS-SEA-0106"
+      ],
+      "rule": "policies/hazardous-goods.md clause 3.1: hazardous goods ship by surface only"
+    },
+    {
+      "order_id": "MS-10218",
+      "carrier": "BlueDart",
+      "service": "air",
+      "hazmat_skus": [
+        "MS-SEA-0109"
+      ],
+      "rule": "policies/hazardous-goods.md clause 3.1: hazardous goods ship by surface only"
+    }
+  ],
+  "planted_pricing_mismatches": "seed/planted_mismatches.json",
+  "contradicting_policies": {
+    "topic": "returns of opened items",
+    "older": {
+      "file": "policies/returns.md",
+      "effective": "2025-01-01",
+      "says": "opened items returnable within 30 days, 15% restocking fee"
+    },
+    "newer": {
+      "file": "policies/returns-and-exchanges-2026.md",
+      "effective": "2026-07-01",
+      "says": "opened items returnable within 14 days, 20% restocking fee; opened safety gear not returnable"
+    }
+  },
+  "intentional_fake_references_in_emails": [
+    "MS-10999",
+    "MS-VLV-0299",
+    "MS-1O422 (letter O typo)"
+  ]
+}

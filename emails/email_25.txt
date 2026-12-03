@@ -1,0 +1,12 @@
+From: Vikram Shetty <vikram.shetty@apexindustries.example>
+To: orders@meridiansupply.example
+Cc: priya.nair@apexindustries.example
+Date: Sat, 28 Nov 2026 15:20:00 +0530
+Subject: MS-10456 partial delivery
+
+Hello,
+
+We received the stainless unions from MS-10456 but no gloves. The delivery note says "balance to follow". When will the gloves come? Our maintenance shutdown starts on 7 December and we can't start without them.
+
+Vikram Shetty
+Site Engineer, Apex Industries

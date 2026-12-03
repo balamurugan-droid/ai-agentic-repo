@@ -1,0 +1,14 @@
+From: Nikhil Bansal <nikhil@vertexbuilders.example>
+To: orders@meridiansupply.example
+Date: Sat, 28 Nov 2026 18:20:00 +0530
+Subject: Please cancel MS-10488
+
+Hi,
+
+Please cancel order MS-10488. Our project manager placed it by mistake. The valves were already ordered through another site office.
+
+Please confirm the cancellation and that we won't be charged.
+
+Thanks,
+Nikhil Bansal
+Vertex Builders, Noida

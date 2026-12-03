@@ -1,0 +1,16 @@
+From: Rajesh Patel <rajesh.patel@narmadawater.example>
+To: orders@meridiansupply.example
+Date: Mon, 30 Nov 2026 15:12:00 +0530
+Subject: Quote request - 340 units MS-VLV-0200
+
+Hello,
+
+We are planning the next phase of our distribution network and need a quote for 340 units of MS-VLV-0200 (2 inch brass ball valve).
+
+1. What is the unit price after your bulk discount, and the total?
+2. Can we get Net 60 payment terms for this order instead of our usual terms?
+3. Earliest delivery to Bharuch?
+
+Regards,
+Rajesh Patel
+Narmada Water Works

@@ -1,0 +1,12 @@
+From: Shalini Rao <facilities@zenithhospital.example>
+To: orders@meridiansupply.example
+Date: Wed, 25 Nov 2026 17:00:00 +0530
+Subject: Thank you
+
+Hi team,
+
+Just a note to say thank you for the quick turnaround on our last order. The plumbing contractor finished the oxygen line work a day early because everything arrived on time.
+
+Best wishes,
+Shalini Rao
+Facilities Manager, Zenith Hospital
