@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from .base import FatalError, Provider, Reply, RetryableError
+from .base import FatalError, Message, Provider, Reply, RetryableError, StreamEnd
 
 
 def get_provider(name: str) -> Provider:
@@ -16,4 +16,4 @@ def get_provider(name: str) -> Provider:
     raise FatalError(f"Unknown provider '{name}'. Use 'bedrock' or 'azure'.")
 
 
-__all__ = ["get_provider", "Provider", "Reply", "RetryableError", "FatalError"]
+__all__ = ["get_provider", "Provider", "Reply", "StreamEnd", "Message", "RetryableError", "FatalError"]

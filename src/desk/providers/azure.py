@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import os
+from typing import Iterator
 
 import openai
 from openai import OpenAI
 
-from .base import FatalError, Reply, RetryableError
+from .base import FatalError, Message, Reply, RetryableError, StreamEnd, StreamItem
+
+_RETRYABLE = (openai.RateLimitError, openai.APITimeoutError, openai.APIConnectionError, openai.InternalServerError)
 
 
 def _base_url(endpoint: str) -> str:
@@ -15,6 +18,14 @@ def _base_url(endpoint: str) -> str:
     if endpoint.endswith("/responses"):
         endpoint = endpoint[: -len("/responses")]
     return endpoint + "/"
+
+
+def _map_error(e: Exception) -> Exception:
+    if isinstance(e, _RETRYABLE):
+        return RetryableError(f"{type(e).__name__}: {e}")
+    if isinstance(e, openai.APIStatusError):
+        return FatalError(f"HTTP {e.status_code}: {e.message}")
+    return e
 
 
 class AzureProvider:
@@ -33,20 +44,50 @@ class AzureProvider:
             self._client = OpenAI(base_url=_base_url(endpoint), api_key=key, timeout=timeout, max_retries=0)
         return self._client
 
-    def complete(self, *, system, user, model, temperature, max_tokens, timeout) -> Reply:
+    @staticmethod
+    def _kwargs(system, input_, model, temperature, max_tokens) -> dict:
         kwargs = {
             "model": model,  # Azure deployment name
             "instructions": system,
-            "input": user,
+            "input": input_,
             "max_output_tokens": max_tokens,
         }
         if temperature is not None:
             kwargs["temperature"] = temperature
+        return kwargs
+
+    def complete(self, *, system, user, model, temperature, max_tokens, timeout) -> Reply:
         try:
-            resp = self._get_client(timeout).responses.create(**kwargs)
-        except (openai.RateLimitError, openai.APITimeoutError, openai.APIConnectionError, openai.InternalServerError) as e:
-            raise RetryableError(f"{type(e).__name__}: {e}") from e
-        except openai.APIStatusError as e:
-            raise FatalError(f"HTTP {e.status_code}: {e.message}") from e
+            resp = self._get_client(timeout).responses.create(
+                **self._kwargs(system, user, model, temperature, max_tokens)
+            )
+        except (openai.APIError,) as e:
+            raise _map_error(e) from e
         u = resp.usage
         return Reply(resp.output_text, getattr(u, "input_tokens", 0), getattr(u, "output_tokens", 0))
+
+    def stream(self, *, system, messages, model, temperature, max_tokens, timeout) -> Iterator[StreamItem]:
+        input_ = [{"role": m["role"], "content": m["content"]} for m in messages]
+        in_tok = out_tok = 0
+        stop_reason = None
+        try:
+            events = self._get_client(timeout).responses.create(
+                stream=True, **self._kwargs(system, input_, model, temperature, max_tokens)
+            )
+            for event in events:
+                etype = getattr(event, "type", "")
+                if etype == "response.output_text.delta":
+                    yield event.delta
+                elif etype in ("response.completed", "response.incomplete"):
+                    resp = event.response
+                    u = resp.usage
+                    in_tok, out_tok = getattr(u, "input_tokens", 0), getattr(u, "output_tokens", 0)
+                    details = getattr(resp, "incomplete_details", None)
+                    stop_reason = getattr(details, "reason", None) or "end_turn"
+                    if stop_reason == "max_output_tokens":
+                        stop_reason = "max_tokens"
+                elif etype in ("error", "response.failed"):
+                    raise FatalError(f"Azure stream failed: {event}")
+        except openai.APIError as e:
+            raise _map_error(e) from e
+        yield StreamEnd(in_tok, out_tok, stop_reason)

@@ -1,8 +1,8 @@
-"""Provider-neutral types. Every backend implements `Provider.complete`."""
+"""Provider-neutral types. Every backend implements `complete` (one shot) and `stream` (chat)."""
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Iterator, Protocol, Union
 
 
 class RetryableError(Exception):
@@ -20,6 +20,21 @@ class Reply:
     output_tokens: int
 
 
+@dataclass
+class StreamEnd:
+    """Last item yielded by `Provider.stream`: usage and why generation stopped."""
+
+    input_tokens: int
+    output_tokens: int
+    stop_reason: str | None = None  # e.g. "end_turn", "max_tokens"
+
+
+# A chat message in provider-neutral form: {"role": "user" | "assistant", "content": str}
+Message = dict
+
+StreamItem = Union[str, StreamEnd]
+
+
 class Provider(Protocol):
     name: str
 
@@ -33,3 +48,16 @@ class Provider(Protocol):
         max_tokens: int,
         timeout: float,
     ) -> Reply: ...
+
+    def stream(
+        self,
+        *,
+        system: str,
+        messages: list[Message],
+        model: str,
+        temperature: float | None,
+        max_tokens: int,
+        timeout: float,
+    ) -> Iterator[StreamItem]:
+        """Yield text chunks as they arrive, then exactly one StreamEnd."""
+        ...
