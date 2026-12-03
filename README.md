@@ -46,3 +46,14 @@ desk extract-skus                  # check filled SKUs against catalog.csv
 DESK_SIMULATE_BAD_EXTRACTION=1 desk extract --only email_01   # demo the repair loop
 ```
 Schema: `src/desk/extract/schema.py`. Bedrock structured outputs enforce the shape; Pydantic enforces the rules.
+
+## Challenge 4
+```bash
+desk ingest                                   # policies/ -> index/ (FAISS + chunks.jsonl); safe to re-run
+desk ask --debug "Who must approve a refund of 7,500 rupees?"   # answer with [file.md#n] citations + scores
+desk ask --no-rag "..."                       # plain model call (Challenge 1 behaviour)
+desk chat --rag --debug                       # chat answered from the policy index
+python scripts/ch04_retrieval_probe.py        # file-level hit@1 / hit@4 on 14 questions
+```
+Embeddings run locally (fastembed, BAAI/bge-small-en-v1.5) because the hackathon IAM user can't invoke Bedrock
+embedding models. Set `DESK_EMBED_MODEL=amazon.titan-embed-text-v2:0` to use Bedrock if access is granted.

@@ -144,6 +144,7 @@ class ChatApp:
         pin_first: bool,
         sessions_dir: Path,
         estimate_cost: Callable[[int, int], float],
+        retriever: Callable[[str], tuple[str, list]] | None = None,
     ) -> None:
         self.provider = provider
         self.provider_name = provider_name
@@ -156,6 +157,10 @@ class ChatApp:
         self.pin_first = pin_first
         self.sessions_dir = sessions_dir
         self.estimate_cost = estimate_cost
+        # Optional RAG hook (Challenge 4): maps the user's text to (augmented prompt, retrieved hits).
+        # Only the CURRENT turn is augmented; history stores the plain question, so old excerpts
+        # don't pile up in the window.
+        self.retriever = retriever
         self.session = Session()
         # actual_input_tokens / estimated_tokens from the last turn. Starts at 1.0 and self-corrects,
         # so the window limit tracks the provider's real tokenizer, not our chars/4 guess.
@@ -289,9 +294,16 @@ class ChatApp:
 
     # ---------------------------------------------------------------- one turn
     def turn(self, user_text: str) -> None:
+        outgoing, hits = user_text, []
+        if self.retriever is not None:
+            try:
+                outgoing, hits = self.retriever(user_text)
+            except FatalError as e:
+                _err(f"error: retrieval failed: {e}\n[turn discarded; history unchanged]")
+                return
         win = build_window(
             self.session.messages,
-            user_text,
+            outgoing,
             system=self.system,
             limit=self.window_tokens,
             pin_first=self.pin_first,
@@ -363,6 +375,14 @@ class ChatApp:
 
         if end.stop_reason == "max_tokens":
             _err(f"[truncated: reply hit --max-tokens {self.max_tokens}]")
+        if self.retriever is not None:
+            from .rag.answer import audit_citations
+
+            backed, phantom = audit_citations(text, hits)
+            note = f"[rag] retrieved: {', '.join(h.chunk.chunk_id for h in hits)} | cited: {', '.join(backed) or 'none'}"
+            if phantom:
+                note += f" | WARNING cited ids not in context: {', '.join(phantom)}"
+            _err(note)
         _err(
             f"--- turn {s.turns} | in={end.input_tokens} out={end.output_tokens} | first token {ttft:.2f}s,"
             f" total {total_s:.2f}s | ~${cost:.5f} | attempts={attempts}\n"

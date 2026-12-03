@@ -2,6 +2,7 @@
 
 Challenge 1: `desk ask "question"`. Challenge 2: `desk chat`.
 Challenge 3: `desk extract`, `desk extract-eval`, `desk extract-skus`.
+Challenge 4: `desk ingest`, then `desk ask` answers from policies/ with citations (`--no-rag` for plain).
 """
 from __future__ import annotations
 
@@ -40,13 +41,28 @@ def resolve_provider_model(args: argparse.Namespace) -> tuple[str, str]:
 
 def cmd_ask(args: argparse.Namespace) -> int:
     provider_name, model = resolve_provider_model(args)
+    system, user_message, hits = SYSTEM_PROMPT, args.question, []
     try:
-        provider = get_provider(provider_name)
         start = time.perf_counter()
+        if not args.no_rag:
+            # Challenge 4: retrieve the top-k policy chunks and answer only from them, with citations.
+            from .rag.answer import GROUNDED_BRIEF, grounded_prompt, print_debug
+            from .rag.store import PolicyIndex
+
+            try:
+                hits = PolicyIndex().search(args.question, k=args.top_k)
+            except FileNotFoundError as e:
+                print(f"error: {e} (or use --no-rag for the Challenge 1 behaviour)", file=sys.stderr)
+                return 1
+            if args.debug:
+                print_debug(hits)
+            system, user_message = GROUNDED_BRIEF, grounded_prompt(args.question, hits)
+        retrieval_s = time.perf_counter() - start
+        provider = get_provider(provider_name)
         reply, attempts = call_with_retry(
             lambda: provider.complete(
-                system=SYSTEM_PROMPT,
-                user=args.question,
+                system=system,
+                user=user_message,
                 model=model,
                 temperature=args.temperature,
                 max_tokens=args.max_tokens,
@@ -60,12 +76,31 @@ def cmd_ask(args: argparse.Namespace) -> int:
 
     print(reply.text)
     cost = estimate_cost(reply.input_tokens, reply.output_tokens)
+    grounding = ""
+    if not args.no_rag:
+        from .rag.answer import audit_citations
+
+        backed, phantom = audit_citations(reply.text, hits)
+        grounding = (f"\n    retrieved: {', '.join(h.chunk.chunk_id for h in hits)} (retrieval {retrieval_s:.2f}s)"
+                     f" | cited: {', '.join(backed) or 'none'}")
+        if phantom:
+            grounding += f" | WARNING cited ids not in context: {', '.join(phantom)}"
     print(
         f"\n--- {provider_name}:{model} | in={reply.input_tokens} out={reply.output_tokens} tokens"
-        f" | {latency:.2f}s | ~${cost:.5f} | attempts={attempts} ---",
+        f" | {latency:.2f}s | ~${cost:.5f} | attempts={attempts}{grounding} ---",
         file=sys.stderr,
     )
     return 0
+
+
+def cmd_ingest(args: argparse.Namespace) -> int:
+    from .rag.store import ingest
+
+    try:
+        return ingest(Path(args.policies), chunk_tokens=args.chunk_tokens, overlap_tokens=args.overlap_tokens)
+    except FatalError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
 
 
 def cmd_chat(args: argparse.Namespace) -> int:
@@ -77,11 +112,32 @@ def cmd_chat(args: argparse.Namespace) -> int:
     except FatalError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
+    system, retriever = SYSTEM_PROMPT, None
+    if args.rag:
+        # Naive RAG in chat: retrieve using ONLY the latest user message (no query rewriting yet, so
+        # vague follow-ups like "what about for bulk?" retrieve poorly; that is a Challenge 4 Break it).
+        from .rag.answer import GROUNDED_BRIEF, grounded_prompt, print_debug
+        from .rag.store import PolicyIndex
+
+        try:
+            policy_index = PolicyIndex()
+        except FileNotFoundError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
+        system = GROUNDED_BRIEF + "\nUse the conversation for context, but every fact must come from the excerpts."
+
+        def retriever(user_text: str) -> tuple[str, list]:
+            hits = policy_index.search(user_text, k=args.top_k)
+            if args.debug:
+                print_debug(hits)
+            return grounded_prompt(user_text, hits), hits
+
     app = ChatApp(
         provider=provider,
         provider_name=provider_name,
         model=model,
-        system=SYSTEM_PROMPT,
+        system=system,
+        retriever=retriever,
         temperature=args.temperature,
         max_tokens=args.max_tokens,
         timeout=args.timeout,
@@ -142,10 +198,19 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="desk", description="Desk: Meridian Supply Co. assistant")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    ask = sub.add_parser("ask", help="Ask a single question")
+    ask = sub.add_parser("ask", help="Ask a question, answered from the policy documents with citations")
     ask.add_argument("question")
     _add_model_flags(ask, max_tokens=1024)
+    ask.add_argument("--no-rag", action="store_true", help="Plain model call without retrieval (Challenge 1)")
+    ask.add_argument("--top-k", type=int, default=4, help="Chunks to retrieve (default 4)")
+    ask.add_argument("--debug", action="store_true", help="Print retrieved chunks and similarity scores")
     ask.set_defaults(func=cmd_ask)
+
+    ing = sub.add_parser("ingest", help="Chunk, embed and index policies/ into a FAISS index (idempotent)")
+    ing.add_argument("--policies", default="policies")
+    ing.add_argument("--chunk-tokens", type=int, default=500)
+    ing.add_argument("--overlap-tokens", type=int, default=50)
+    ing.set_defaults(func=cmd_ingest)
 
     chat = sub.add_parser("chat", help="Interactive chat with history, streaming and sessions")
     _add_model_flags(chat, max_tokens=1024)
@@ -156,6 +221,9 @@ def main(argv: list[str] | None = None) -> int:
         help="Sliding-window limit for the estimated prompt size (default: $DESK_CHAT_WINDOW_TOKENS or 8000)",
     )
     chat.add_argument("--no-pin", action="store_true", help="Don't pin the first turn when the window slides")
+    chat.add_argument("--rag", action="store_true", help="Answer from the policy index with citations (Challenge 4)")
+    chat.add_argument("--top-k", type=int, default=4)
+    chat.add_argument("--debug", action="store_true", help="With --rag: print retrieved chunks and scores")
     chat.set_defaults(func=cmd_chat)
 
     extract = sub.add_parser("extract", help="Extract validated OrderRequests from customer emails (Challenge 3)")

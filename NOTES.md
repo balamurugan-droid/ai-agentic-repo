@@ -197,3 +197,63 @@ Break it:
     either, or that they conflict.
   - Confident tone, zero sources, no answer. Leads to Challenge 4 (RAG with citations).
 - Stretch (cheap vs large model) not run.
+
+## Challenge 4: Naive RAG
+
+Build: `desk ingest` splits `policies/` into fixed-size chunks (~500 tokens, 50 overlap; tokens approximated as
+words / 0.75), embeds them and stores them in FAISS (`index/`, gitignored). `desk ask` embeds the question, takes the
+top 4 chunks and answers only from them, citing `[file.md#n]` after every factual sentence, or replies exactly
+"not in the documents". `--debug` (stretch) prints the chunks and cosine scores. `desk chat --rag` does the same per
+chat turn. `desk ask --no-rag` keeps the Challenge 1 behaviour.
+
+Decisions:
+
+- FAISS `IndexFlatIP` over L2-normalised vectors (exact cosine). FAISS stores vectors only, so text and metadata live in
+  `index/chunks.jsonl` (row N = vector N).
+- Idempotent ingest: always rebuild from `policies/` and atomically replace the files (never append), plus a
+  content-hash embedding cache. Duplicates are impossible by construction.
+- Embeddings are LOCAL (`fastembed`, BAAI/bge-small-en-v1.5, 384 dims, ONNX on CPU, 67 MB one-time download). The
+  hackathon IAM user is denied `bedrock:InvokeModel` on every Bedrock embeddings model. `scripts/ch04_embed_probe.py`
+  tried Titan v1/v2 and Cohere v3/v4 incl. us./global. profiles: 7/7 AccessDeniedException. Switching back is one
+  env var (`DESK_EMBED_MODEL=amazon.titan-embed-text-v2:0`) if access is granted.
+- Citation audit in the footer: retrieved ids, cited ids, and a WARNING if the answer cites an id that wasn't in the
+  context (never happened).
+
+Done-when verification (2026-12-03):
+
+- [x] Policy question with a correct citation: "Who must approve a refund of 7,500 rupees?" gave "Customer Operations
+  manager" (above 5,000, up to 10,000), every sentence cited `[refunds-and-approvals.md#1]`, which was the top hit (0.789).
+- [x] Out of scope: "What is the capital of France?" gave exactly `not in the documents`, no citations.
+- [x] Idempotent: second `desk ingest` gave 12 chunks ("previous index had 12"), 0 embed calls, 12 cache hits, 0.0s.
+  Also after a 150-token rebuild (31 chunks), going back to 500 tokens gave 12 again from cache.
+
+Observation: the policies are short (~200-400 words), so at 500 tokens every document is exactly ONE chunk (12 total).
+"Top 4 chunks" = 4 whole documents = a third of the corpus, ~2,400-2,900 input tokens per question. At
+`--chunk-tokens 150` it's 31 chunks and ~1,450 input tokens (~40% cheaper per question).
+
+Break it:
+
+- [x] Exact SKU `MS-VLV-0200`: "not in the documents" (correct, SKUs live in catalog.csv). But the top-4 scores were
+  0.540-0.568, a 0.028 spread: pure noise. Embeddings carry no signal for an identifier, and retrieval always returns k
+  chunks however irrelevant. Only the prompt rule prevented an answer. (Ch5: BM25 for exact terms, index the catalog.)
+- [x] Answer in a table ("surface delivery estimate to Guwahati"): correct "6-8 business days, Zone D" at both sizes.
+  At 150 tokens the chunk containing the table (#2) scored 0.740, slightly BELOW the paragraph after the table (#3,
+  0.743). The table happened to land whole inside one chunk, so this passed by luck of where the cut fell.
+- [x] Contradicting policies ("return window for opened items?"): it retrieved both docs (top 2, 0.689 / 0.676), cited
+  both, and laid out 30 days / 15% (POL-RET-001, 2025-01-01) vs 14 days / 20% (POL-RET-002, 2026-07-01). Then it
+  refused to decide: "The documents do not say whether POL-RET-002 replaces POL-RET-001... check with the policy
+  owner." That's honest, but staff still get no answer. Nothing in naive RAG knows "newer effective date wins".
+  (Ch5: metadata filtering, preferring the latest effective date and saying so.)
+- [x] Vague follow-up in chat ("What discount on 120 units?" gave 8% [bulk-pricing.md#1], then "what about for bulk?"):
+  it still retrieved bulk-pricing.md, only because the word "bulk" appears in that doc. Score fell 0.730 to 0.646; the
+  other 3 were ~0.53 noise. Retrieval used only the 4-word message and ignored the history ("120 units"). It worked by
+  lexical luck; a follow-up like "and if they opened it?" has no keyword to rescue it. (Ch5: query rewriting.)
+- [x] Retrieval as a number (`scripts/ch04_retrieval_probe.py`, 14 questions I wrote, file-level):
+  - 500-token chunks: hit@1 = 13/14 (93%), hit@4 = 14/14 (100%).
+  - 150-token chunks: hit@1 = 14/14 (100%), hit@4 = 14/14 (100%).
+  - The 500-token miss is the dangerous one. "Can a customer return opened safety gloves?" ranked the OUTDATED
+    returns.md first (0.71 vs 0.71, a tie), while only the 2026 doc says opened safety gear is not returnable.
+  - Honest answer: about 93-100%, but on an easy, self-written set at FILE level with 12 documents (random hit@4
+    would already be ~33% per expected file). Noise is close: unrelated docs score 0.53-0.68, correct ones 0.62-0.85
+    (PVC-by-air: correct 0.62 vs next 0.58). There's no chunk-level ground truth, so I can't say whether the right
+    *section* was retrieved. That's why Challenge 5 starts with a 40-question golden set mapped to chunks.
