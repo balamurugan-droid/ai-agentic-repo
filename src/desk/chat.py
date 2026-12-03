@@ -144,7 +144,7 @@ class ChatApp:
         pin_first: bool,
         sessions_dir: Path,
         estimate_cost: Callable[[int, int], float],
-        retriever: Callable[[str], tuple[str, list]] | None = None,
+        retriever: Callable[[str, list], tuple[str, list]] | None = None,
     ) -> None:
         self.provider = provider
         self.provider_name = provider_name
@@ -157,7 +157,8 @@ class ChatApp:
         self.pin_first = pin_first
         self.sessions_dir = sessions_dir
         self.estimate_cost = estimate_cost
-        # Optional RAG hook (Challenge 4): maps the user's text to (augmented prompt, retrieved hits).
+        # Optional RAG hook (Challenge 4/5): maps (user text, history) to (augmented prompt, retrieved hits);
+        # the history lets the retriever rewrite vague follow-ups into standalone queries.
         # Only the CURRENT turn is augmented; history stores the plain question, so old excerpts
         # don't pile up in the window.
         self.retriever = retriever
@@ -297,7 +298,7 @@ class ChatApp:
         outgoing, hits = user_text, []
         if self.retriever is not None:
             try:
-                outgoing, hits = self.retriever(user_text)
+                outgoing, hits = self.retriever(user_text, self.session.messages)
             except FatalError as e:
                 _err(f"error: retrieval failed: {e}\n[turn discarded; history unchanged]")
                 return

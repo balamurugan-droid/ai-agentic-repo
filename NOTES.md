@@ -257,3 +257,92 @@ Break it:
     would already be ~33% per expected file). Noise is close: unrelated docs score 0.53-0.68, correct ones 0.62-0.85
     (PVC-by-air: correct 0.62 vs next 0.58). There's no chunk-level ground truth, so I can't say whether the right
     *section* was retrieved. That's why Challenge 5 starts with a 40-question golden set mapped to chunks.
+
+## Challenge 5: Advanced RAG, measured
+
+Measurement first: `eval/rag_golden.jsonl` has 40 questions (36 answerable + 4 unanswerable). Categories: general 16,
+table 6, sku 3, catalog 2, followup 5 (with chat history), contradiction 3, multi-passage 1, unanswerable 4. Labels are
+(source file, short quote) pairs, not chunk ids, so they stay valid across chunking strategies. A chunk is relevant if it
+is from that file and contains the quote. `desk rag-eval --check` verifies every quote exists and fits inside one
+structured chunk. `desk rag-eval` gives recall@5 + MRR per step (the ablation). `desk rag-eval --answers` gives answers
++ an LLM-judged faithfulness rubric + code checks. Outputs go to `eval/out/`.
+
+Techniques (`src/desk/rag/`):
+
+- Structure-aware chunking: split on `##`, never split a table or clause, and prepend
+  "Document | Section | Effective date". The catalog is indexed too, one chunk per product (243 chunks vs 19 fixed).
+- Hybrid: hand-written BM25 (SKUs kept as whole tokens AND split into parts) + dense, merged with RRF (k=60).
+- Rerank: local cross-encoder (fastembed `Xenova/ms-marco-MiniLM-L-6-v2`, ONNX, 87 MB), 20 candidates to 5.
+- Query rewriting: Claude turns follow-up + last 3 exchanges into a standalone query (only when there is history).
+- Prefer latest effective date: (a) retrieval reordering when a newer doc's chunk is similar (cos >= 0.80) to an
+  older doc's chunk; (b) an answer-side rule: when documents conflict, answer from the later one and say so.
+
+Ablation (36 answerable questions, k=5, category columns = recall@5):
+
+| step | recall@5 | MRR | general | table | sku | catalog | followup | contradiction | multi |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 baseline (fixed 500-token chunks, dense only) | 0.944 | 0.786 | 1.00 | 1.00 | 0.67 | 1.00 | 0.80 | 1.00 | 1.00 |
+| 1 + structure-aware chunking | 0.833 | 0.751 | 0.94 | 0.83 | 0.33 | 1.00 | 0.60 | 1.00 | 1.00 |
+| 2 + hybrid BM25 (RRF) | 0.847 | 0.799 | 0.94 | 0.83 | 0.67 | 1.00 | 0.60 | 1.00 | 0.50 |
+| 3 + rerank (cross-encoder 20 -> 5) | 0.944 | 0.861 | 1.00 | 1.00 | 1.00 | 1.00 | 0.60 | 1.00 | 1.00 |
+| 4 + query rewriting | **0.972** | **0.901** | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 1.00 | 1.00 |
+| 5 + prefer latest effective date (retrieval reorder) | 0.972 | 0.868 | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 1.00 | 1.00 |
+
+Rewrite LLM cost for the whole ablation: ~$0.011. Run time 102s.
+
+What the table says, and what I kept:
+
+- The baseline's 0.944 is inflated. At 500 tokens each policy is ONE chunk (19 chunks incl. 7 catalog blobs), so
+  "retrieved the passage" means "retrieved the whole document": 5 hits = ~40% of the corpus and ~2,500 context tokens.
+  Recall alone rewards giant chunks. Structured chunking DROPPED recall to 0.833 but cut context to ~1,300 tokens and
+  made rerank possible. Kept, because it only shows its value in combination (step 3 is +0.097).
+- Hybrid alone: +0.014 recall, +0.048 MRR, sku 0.33 -> 0.67 (BM25 scored MS-VLV-0200 17.21 vs 2.37 for the next;
+  dense was 0.674 vs 0.667, a near tie). But multi dropped 1.00 -> 0.50. Kept as the input to rerank.
+- Rerank: the biggest single gain (+0.097 recall, +0.062 MRR). Every non-followup category reaches 1.00. Kept.
+- Query rewriting: followup 0.60 -> 0.80, "what about for bulk orders of 300?" became "Bulk pricing discount tier for
+  300 units of a single SKU on one order line". Kept.
+- Retrieval reorder by effective date: +0.000 recall, MRR 0.901 -> 0.868. In `desk ask --debug` it moved an irrelevant
+  2026 section (rerank score -3.67) above the relevant 2025 one, because same-topic-by-cosine is too blunt. DROPPED
+  (off by default, `--prefer-latest` to re-enable). The answer-side conflict rule does the job instead.
+- Final kept recipe: structured + hybrid + rerank + rewrite (+ conflict rule in the prompt). recall@5 0.972, MRR 0.901.
+
+Remaining retrieval miss (q32): "what's its warranty?" after "Tell me about MS-VLV-0200" was rewritten to
+"MS-VLV-0200 2 inch brass ball valve warranty". The SKU and product words pull 5 catalog rows and crowd out
+`warranty.md#2`. The rewriter faithfully kept the SKU, which here is the wrong thing to search on.
+
+Answers + faithfulness (`desk rag-eval --answers`, kept recipe):
+
+- Run 1 (first conflict rule + first judge): faithfulness 29/35 = 83%, 1 judge failure (q30 no JSON). Reading the 6
+  "unfaithful" ones found 3 problems in MY setup, not just the model:
+  - 4/6 asserted "X supersedes Y" as a fact. My rule told it to say that; the docs don't. It also fired when the docs
+    agreed (q02/q03 RMA).
+  - q31: the judge didn't see the chat history, so "8 days late" (from the user) looked invented.
+  - q29 code check was too strict (only one doc in context, so nothing to "say").
+  - Fixes: the rule is now worded as our house rule ("following the later one (X, effective ...) rather than Y"),
+    only when the documents actually conflict. The judge sees the conversation and knows the house rule.
+- Run 2: faithfulness 36/36 = 100% (LLM judge), answers the question 35/36, unanswerable gave "not in the documents"
+  4/4, contradiction answered from the newer doc AND says so 4/4, phantom citations 0. Cost ~$0.57.
+- Caveat on the 100%: between runs I changed both the answer prompt and the judge rubric, so the jump is partly the
+  judge becoming more lenient on one specific claim type. The judge is also the same model as the answerer.
+- Agent spot check (I read q23, q25, q29-q35 against their excerpts): agree with the judge on all of them. But q32
+  shows the judge's blind spot. "not in the documents" was judged faithful because the 5 catalog rows indeed lack a
+  warranty, yet the answer IS in warranty.md. Faithfulness measures grounding, not correctness; a retrieval miss
+  becomes a confidently wrong "not in the documents" that passes.
+- Manual spot check by me (Bala) of the 6 sampled ids [q17, q23, q34, q02, q30, q25]: agree __/6 (fill in).
+
+Done-when:
+
+- [x] Ablation table exists and recall@5 >= 0.85: 0.972 (kept recipe).
+- [x] Exact SKU lookup: "What is MS-VLV-0200 and what does it cost?" retrieves catalog.csv#MS-VLV-0200 at rank 1
+  (BM25 17.21) and answers "2 in brass ball valve, NPT, PN25, ₹1,875.00 each, 640 in stock" with that citation.
+- [x] Contradiction answered from the newer doc and says so: "The two documents conflict; following the later one
+  (Returns and Exchanges, effective 2026-07-01) rather than the Returns Policy (effective 2025-01-01). Opened items...
+  14 calendar days... 20% restocking fee", with the old 30 days shown for comparison. When the docs agree
+  (RMA question) it answers plainly, with no date talk.
+
+Break it (sets up Challenge 6):
+
+- [ ] "Where is order MS-10422 right now?"
+- [ ] "What is a 12% bulk discount on 340 units at ₹1,875 each?" (check the arithmetic by hand: 340 x 1875 = 637,500;
+  x 0.88 = 561,000)
+- [ ] "Cancel that order."

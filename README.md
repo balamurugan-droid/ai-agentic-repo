@@ -55,5 +55,17 @@ desk ask --no-rag "..."                       # plain model call (Challenge 1 be
 desk chat --rag --debug                       # chat answered from the policy index
 python scripts/ch04_retrieval_probe.py        # file-level hit@1 / hit@4 on 14 questions
 ```
+## Challenge 5
+```bash
+desk ingest                         # structured chunks (policies by section, catalog by product) + catalog
+desk rag-eval --check               # validate the golden set (eval/rag_golden.jsonl) against the files
+desk rag-eval                       # ablation: recall@5 / MRR after each technique -> eval/out/ablation.md
+desk rag-eval --answers             # answers + LLM-judged faithfulness -> eval/out/answers.jsonl
+desk ask --debug "What is MS-VLV-0200 and what does it cost?"   # per-stage scores: dense | bm25 | rrf | rerank
+desk ask --no-rerank --no-hybrid "..."                          # switch steps off to compare
+```
+Kept recipe: structure-aware chunks + hybrid BM25/dense (RRF) + cross-encoder rerank (20 -> 5) + query rewriting,
+plus an answer rule for conflicting documents (follow the later effective date and say so).
+
 Embeddings run locally (fastembed, BAAI/bge-small-en-v1.5) because the hackathon IAM user can't invoke Bedrock
 embedding models. Set `DESK_EMBED_MODEL=amazon.titan-embed-text-v2:0` to use Bedrock if access is granted.
